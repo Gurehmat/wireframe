@@ -1,0 +1,39 @@
+# Environment and Configuration
+.env
+*.local
+config/db.php
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+
+# Session Files
+sessions/
+
+# Database Backups
+*.sql.bak
+*.sql.gz
+
+# Node Modules (if ever needed)
+node_modules/
+
+# Built files
+dist/
+build/
