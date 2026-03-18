@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentureHub - Development Plan</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --mvcc-maroon: #7a003c;
+            --mvcc-gold: #fdbf57;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        /* Header & Navbar */
+        .navbar {
+            background-color: var(--mvcc-maroon);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--mvcc-gold) !important;
+        }
+        
+        .nav-link {
+            color: #ffffff !important;
+            margin-left: 15px;
+        }
+        
+        .nav-link:hover {
+            color: var(--mvcc-gold) !important;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--mvcc-maroon) 0%, #5a0028 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-weight: bold;
+            font-size: 2.5rem;
+        }
+        
+        /* Section Styling */
+        .section {
+            background: white;
+            border-left: 4px solid var(--mvcc-gold);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: var(--mvcc-maroon);
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--mvcc-gold);
+        }
+        
+        .section h3 {
+            color: var(--mvcc-maroon);
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section h4 {
+            color: #5a0028;
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        
+        /* Table Styling */
+        .table {
+            margin-top: 20px;
+        }
+        
+        .table thead {
+            background-color: var(--mvcc-maroon);
+            color: white;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Team Member Cards */
+        .team-member {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--mvcc-gold);
+        }
+        
+        .team-member strong {
+            color: var(--mvcc-maroon);
+        }
+        
+        /* Wireframe Box */
+        .wireframe {
+            background-color: #f8f9fa;
+            border: 2px dashed var(--mvcc-gold);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            color: #666;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Increment Timeline */
+        .increment {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid var(--mvcc-maroon);
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .increment-phase {
+            font-weight: bold;
+            color: var(--mvcc-maroon);
+        }
+        
+        .increment-date {
+            color: var(--mvcc-gold);
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--mvcc-maroon);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        footer a {
+            color: var(--mvcc-gold);
+            text-decoration: none;
+        }
+        
+        /* Code blocks */
+        pre {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border-left: 4px solid var(--mvcc-gold);
+        }
+        
+        code {
+            color: var(--mvcc-maroon);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">🚀 VentureHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/plan.html">Plan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/pages/admin/login.php">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>VentureHub - Development Plan</h1>
+        <p class="lead">McMaster Venture Capital Club Portal</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" style="max-width: 1000px;">
+        
+        <!-- Section 1: Team & Client & App Name -->
+        <div class="section">
+            <h2>📋 Team & Client & App Name</h2>
+            
+            <h4>App Name</h4>
+            <p><strong>VentureHub</strong> — A comprehensive portal for the McMaster Venture Capital Club to manage members, events, partnerships, and team information.</p>
+            
+            <h4>Client</h4>
+            <p><strong>McMaster Venture Capital Club (MVCC)</strong> — Student-run organization connecting members with the venture capital ecosystem at McMaster University.</p>
+            
+            <h4>Team Members</h4>
+            <div class="team-member">
+                <strong>Member 1:</strong> Vertical Slice #1 — Member Registration<br>
+                <small>Owns: sign-up form, email validation, database inserts, user feedback</small>
+            </div>
+            <div class="team-member">
+                <strong>Member 2:</strong> Vertical Slice #2 — Events Management<br>
+                <small>Owns: event listing, admin CRUD, event display, admin panel</small>
+            </div>
+            <div class="team-member">
+                <strong>Member 3:</strong> Vertical Slice #3 — Partners & Executives<br>
+                <small>Owns: partner cards, exec profiles, admin management</small>
+            </div>
+            <div class="team-member">
+                <strong>Member 4:</strong> Vertical Slice #4 — Admin Authentication<br>
+                <small>Owns: login/logout, session management, password hashing, access control</small>
+            </div>
+        </div>
+
+        <!-- Section 2: Purpose -->
+        <div class="section">
+            <h2>🎯 Purpose</h2>
+            
+            <h3>What the App Does</h3>
+            <p>
+                VentureHub is a web portal that centralizes MVCC operations:
+            </p>
+            <ul>
+                <li>Allows anyone to register as a member with email validation</li>
+                <li>Displays upcoming club events with full details</li>
+                <li>Showcases partner organizations and club executives</li>
+                <li>Provides secured admin area for managing content (events, partners, team)</li>
+            </ul>
+
+            <h3>Why We Built It</h3>
+            <p>
+                Previously, the club managed information via email, spreadsheets, and disconnected platforms. VentureHub:
+            </p>
+            <ul>
+                <li>Centralizes member data (no more scattered spreadsheets)</li>
+                <li>Automates event announcements and registration</li>
+                <li>Improves professional image with a dedicated web presence</li>
+                <li>Streamlines admin workflows with CRUD operations</li>
+            </ul>
+
+            <h3>How It Maps to Client Needs</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Client Need</th>
+                        <th>VentureHub Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Track member info</td>
+                        <td>Members table + registration form</td>
+                    </tr>
+                    <tr>
+                        <td>Manage events</td>
+                        <td>Events table + admin CRUD</td>
+                    </tr>
+                    <tr>
+                        <td>Highlight partners</td>
+                        <td>Partners table + public display</td>
+                    </tr>
+                    <tr>
+                        <td>Display team</td>
+                        <td>Executives table + profile cards</td>
+                    </tr>
+                    <tr>
+                        <td>Secure admin access</td>
+                        <td>Login system + session management</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 3: Data Description -->
+        <div class="section">
+            <h2>💾 Data Description</h2>
+
+            <h3>Database Tables</h3>
+
+            <h4>members</h4>
+            <p><strong>Purpose:</strong> Stores registered club members so we can track participation and contact list.</p>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Key</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>PRIMARY KEY</td>
+                        <td>Auto-increment</td>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>VARCHAR(100)</td>
+                        <td></td>
+                        <td>Member's full name</td>
+                    </tr>
+                    <tr>
+                        <td>email</td>
+                        <td>VARCHAR(100)</td>
+                        <td>UNIQUE</td>
+                        <td>Required, validated</td>
+                    </tr>
+                    <tr>
+                        <td>program</td>
+                        <td>VARCHAR(50)</td>
+                        <td></td>
+                        <td>e.g., Commerce, Engineering</td>
+                    </tr>
+                    <tr>
+                        <td>year</td>
+                        <td>INT</td>
+                        <td></td>
+                        <td>Academic year (1-4)</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>TIMESTAMP</td>
+                        <td></td>
+                        <td>Auto-set to now()</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>events</h4>
+            <p><strong>Purpose:</strong> Stores club events so members can see what's happening.</p>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Key</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>PRIMARY KEY</td>
+                        <td>Auto-increment</td>
+                    </tr>
+                    <tr>
+                        <td>title</td>
+                        <td>VARCHAR(150)</td>
+                        <td></td>
+                        <td>Event name</td>
+                    </tr>
+                    <tr>
+                        <td>description</td>
+                        <td>TEXT</td>
+                        <td></td>
+                        <td>Full event details</td>
+                    </tr>
+                    <tr>
+                        <td>date</td>
+                        <td>DATETIME</td>
+                        <td></td>
+                        <td>When the event occurs</td>
+                    </tr>
+                    <tr>
+                        <td>location</td>
+                        <td>VARCHAR(150)</td>
+                        <td></td>
+                        <td>Where the event is held</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>TIMESTAMP</td>
+                        <td></td>
+                        <td>Auto-set to now()</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>partners</h4>
+            <p><strong>Purpose:</strong> Stores partner organizations to showcase sponsorship and partnerships.</p>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Key</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>PRIMARY KEY</td>
+                        <td>Auto-increment</td>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>VARCHAR(100)</td>
+                        <td></td>
+                        <td>Partner company name</td>
+                    </tr>
+                    <tr>
+                        <td>logo_url</td>
+                        <td>VARCHAR(255)</td>
+                        <td></td>
+                        <td>Path to logo image</td>
+                    </tr>
+                    <tr>
+                        <td>website_url</td>
+                        <td>VARCHAR(255)</td>
+                        <td></td>
+                        <td>Link to partner website</td>
+                    </tr>
+                    <tr>
+                        <td>description</td>
+                        <td>TEXT</td>
+                        <td></td>
+                        <td>Brief info about partner</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>executives</h4>
+            <p><strong>Purpose:</strong> Stores club leadership team profiles.</p>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Key</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>PRIMARY KEY</td>
+                        <td>Auto-increment</td>
+                    </tr>
+                    <tr>
+                        <td>name</td>
+                        <td>VARCHAR(100)</td>
+                        <td></td>
+                        <td>Executive name</td>
+                    </tr>
+                    <tr>
+                        <td>role</td>
+                        <td>VARCHAR(50)</td>
+                        <td></td>
+                        <td>Position (President, VP, etc.)</td>
+                    </tr>
+                    <tr>
+                        <td>bio</td>
+                        <td>TEXT</td>
+                        <td></td>
+                        <td>Background and info</td>
+                    </tr>
+                    <tr>
+                        <td>photo_url</td>
+                        <td>VARCHAR(255)</td>
+                        <td></td>
+                        <td>Path to photo</td>
+                    </tr>
+                    <tr>
+                        <td>display_order</td>
+                        <td>INT</td>
+                        <td></td>
+                        <td>Sort order on page</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>admins</h4>
+            <p><strong>Purpose:</strong> Stores admin credentials for secure login and session management.</p>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Key</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>INT</td>
+                        <td>PRIMARY KEY</td>
+                        <td>Auto-increment</td>
+                    </tr>
+                    <tr>
+                        <td>username</td>
+                        <td>VARCHAR(50)</td>
+                        <td>UNIQUE</td>
+                        <td>Login username</td>
+                    </tr>
+                    <tr>
+                        <td>password_hash</td>
+                        <td>VARCHAR(255)</td>
+                        <td></td>
+                        <td>Bcrypt hashed password</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 4: App Functions -->
+        <div class="section">
+            <h2>⚙️ App Functions</h2>
+            <p>Every user action and the SQL it triggers:</p>
+
+            <h4>Member Registration (Vertical Slice #1)</h4>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>User Action</th>
+                        <th>SQL Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Submit registration form</td>
+                        <td><code>INSERT INTO members (name, email, program, year) VALUES (...)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Check email during typing</td>
+                        <td><code>SELECT id FROM members WHERE email = ?</code> (AJAX)</td>
+                    </tr>
+                    <tr>
+                        <td>View all members (admin only)</td>
+                        <td><code>SELECT * FROM members ORDER BY created_at DESC</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Events Management (Vertical Slice #2)</h4>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>User Action</th>
+                        <th>SQL Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>View events page</td>
+                        <td><code>SELECT * FROM events WHERE date >= NOW() ORDER BY date ASC</code></td>
+                    </tr>
+                    <tr>
+                        <td>Admin: Create event</td>
+                        <td><code>INSERT INTO events (title, description, date, location) VALUES (...)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Admin: Update event</td>
+                        <td><code>UPDATE events SET title=?, description=?, date=?, location=? WHERE id=?</code></td>
+                    </tr>
+                    <tr>
+                        <td>Admin: Delete event</td>
+                        <td><code>DELETE FROM events WHERE id=?</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Partners & Executives (Vertical Slice #3)</h4>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>User Action</th>
+                        <th>SQL Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>View partners page</td>
+                        <td><code>SELECT * FROM partners</code></td>
+                    </tr>
+                    <tr>
+                        <td>View team page</td>
+                        <td><code>SELECT * FROM executives ORDER BY display_order ASC</code></td>
+                    </tr>
+                    <tr>
+                        <td>Admin: Create/Update/Delete partner</td>
+                        <td><code>INSERT/UPDATE/DELETE FROM partners WHERE id=?</code></td>
+                    </tr>
+                    <tr>
+                        <td>Admin: Create/Update/Delete executive</td>
+                        <td><code>INSERT/UPDATE/DELETE FROM executives WHERE id=?</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Admin Authentication (Vertical Slice #4)</h4>
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr>
+                        <th>User Action</th>
+                        <th>SQL / Session Operation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Admin login</td>
+                        <td><code>SELECT * FROM admins WHERE username = ?</code>, verify password_hash, set $_SESSION</td>
+                    </tr>
+                    <tr>
+                        <td>Admin logout</td>
+                        <td><code>session_destroy()</code>, clear $_SESSION</td>
+                    </tr>
+                    <tr>
+                        <td>Check if logged in</td>
+                        <td>Verify <code>$_SESSION['admin_id']</code> is set</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 5: Team Roles -->
+        <div class="section">
+            <h2>👥 Team Roles & Vertical Slices</h2>
+
+            <h3>Each team member owns ONE vertical slice end-to-end</h3>
+            <p>Each slice includes HTML UI, CSS styling, JavaScript (AJAX), PHP server logic, and database schema.</p>
+
+            <h4>Vertical Slice #1: Member Registration</h4>
+            <p><strong>Owner: Member 1</strong></p>
+            <ul>
+                <li><strong>Pages:</strong> <code>/pages/members/index.html</code>, <code>/pages/members/register.php</code>, <code>/pages/members/validate-email.php</code></li>
+                <li><strong>Files:</strong> HTML form, CSS for styling, JS for AJAX validation, PHP for INSERT + response</li>
+                <li><strong>Database:</strong> <code>members</code> table (id, name, email, program, year, created_at)</li>
+                <li><strong>Features:</strong> Email validation via AJAX, error/success feedback, form validation</li>
+            </ul>
+
+            <h4>Vertical Slice #2: Events Management</h4>
+            <p><strong>Owner: Member 2</strong></p>
+            <ul>
+                <li><strong>Pages:</strong> <code>/pages/events/index.html</code>, <code>/pages/events/admin.php</code>, <code>/pages/events/events-api.php</code></li>
+                <li><strong>Files:</strong> HTML event cards, CSS layout, JS for AJAX CRUD, PHP for INSERT/UPDATE/DELETE, API endpoint</li>
+                <li><strong>Database:</strong> <code>events</code> table (id, title, description, date, location, created_at)</li>
+                <li><strong>Features:</strong> Display events, admin create/edit/delete, AJAX operations, user feedback</li>
+            </ul>
+
+            <h4>Vertical Slice #3: Partners & Executives</h4>
+            <p><strong>Owner: Member 3</strong></p>
+            <ul>
+                <li><strong>Pages:</strong> <code>/pages/partners-exec/index.html</code>, <code>/pages/partners-exec/admin.php</code></li>
+                <li><strong>Files:</strong> HTML cards, CSS styling, JS for AJAX, PHP for CRUD operations</li>
+                <li><strong>Database:</strong> <code>partners</code> and <code>executives</code> tables</li>
+                <li><strong>Features:</strong> Display partners and exec team, admin management, card layouts</li>
+            </ul>
+
+            <h4>Vertical Slice #4: Admin Authentication</h4>
+            <p><strong>Owner: Member 4</strong></p>
+            <ul>
+                <li><strong>Pages:</strong> <code>/pages/admin/login.php</code>, <code>/pages/admin/logout.php</code>, <code>/pages/admin/auth.php</code></li>
+                <li><strong>Files:</strong> Login form HTML, CSS styling, JS validation, PHP session/auth logic</li>
+                <li><strong>Database:</strong> <code>admins</code> table (id, username, password_hash)</li>
+                <li><strong>Features:</strong> Secure login, password_hash/password_verify, session management, access control</li>
+            </ul>
+        </div>
+
+        <!-- Section 6: Wireframes -->
+        <div class="section">
+            <h2>🎨 Wireframes</h2>
+            <p>Basic layout sketches for each section (will be replaced with actual designs).</p>
+
+            <h4>Slice #1: Member Registration</h4>
+            <div class="wireframe">
+                <div style="width: 100%; text-align: left;">
+                    <strong>[Registration Form]</strong><br>
+                    ┌─────────────────────────┐<br>
+                    │ Join MVCC               │<br>
+                    │ Name: [_____________]   │<br>
+                    │ Email: [____________]   │<br>
+                    │ (AJAX validation)       │<br>
+                    │ Program: [___________]  │<br>
+                    │ Year: [___]             │<br>
+                    │ [Submit] [Cancel]       │<br>
+                    └─────────────────────────┘
+                </div>
+            </div>
+
+            <h4>Slice #2: Events Management</h4>
+            <div class="wireframe">
+                <div style="width: 100%; text-align: left;">
+                    <strong>[Event Cards Grid]</strong><br>
+                    ┌──────────┐  ┌──────────┐<br>
+                    │ Event 1  │  │ Event 2  │<br>
+                    │ [date]   │  │ [date]   │<br>
+                    │ [Desc]   │  │ [Desc]   │<br>
+                    │ [Location]  │ [Location]<br>
+                    └──────────┘  └──────────┘
+                </div>
+            </div>
+
+            <h4>Slice #3: Partners & Executives</h4>
+            <div class="wireframe">
+                <div style="width: 100%; text-align: left;">
+                    <strong>[Partner & Exec Cards]</strong><br>
+                    ┌─────────────┐  ┌─────────────┐<br>
+                    │ [Logo]      │  │ [Photo]     │<br>
+                    │ Partner 1   │  │ Exec Name   │<br>
+                    │ Description │  │ Role        │<br>
+                    │ [Link]      │  │ Bio         │<br>
+                    └─────────────┘  └─────────────┘
+                </div>
+            </div>
+
+            <h4>Slice #4: Admin Login</h4>
+            <div class="wireframe">
+                <div style="width: 100%; text-align: left;">
+                    <strong>[Login Form]</strong><br>
+                    ┌──────────────────┐<br>
+                    │ Admin Login      │<br>
+                    │ Username: [______]│<br>
+                    │ Password: [______]│<br>
+                    │ [Login] [Cancel] │<br>
+                    └──────────────────┘
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Increments -->
+        <div class="section">
+            <h2>📅 Development Increments</h2>
+            <p>Project timeline with target completion dates and deliverables.</p>
+
+            <div class="increment">
+                <div class="increment-phase">Increment 1: Foundation & Auth (Week 1-2)</div>
+                <div class="increment-date">Target: March 28, 2026</div>
+                <ul>
+                    <li>Set up database schema with all tables and sample data</li>
+                    <li>Create shared header/footer with Bootstrap navigation</li>
+                    <li>Build admin login system with session management</li>
+                    <li>Create home page and basic navigation</li>
+                </ul>
+            </div>
+
+            <div class="increment">
+                <div class="increment-phase">Increment 2: Member Registration (Week 3)</div>
+                <div class="increment-date">Target: April 4, 2026</div>
+                <ul>
+                    <li>Build member registration form</li>
+                    <li>Implement AJAX email validation</li>
+                    <li>Add user feedback (success/error messages)</li>
+                    <li>Test form validation on client and server side</li>
+                </ul>
+            </div>
+
+            <div class="increment">
+                <div class="increment-phase">Increment 3: Events Management (Week 4)</div>
+                <div class="increment-date">Target: April 11, 2026</div>
+                <ul>
+                    <li>Create events display page with Bootstrap cards</li>
+                    <li>Build admin panel for CREATE, READ, UPDATE, DELETE events</li>
+                    <li>Implement AJAX for smooth admin operations</li>
+                    <li>Add date/time picker for event scheduling</li>
+                </ul>
+            </div>
+
+            <div class="increment">
+                <div class="increment-phase">Increment 4: Partners & Executives (Week 5)</div>
+                <div class="increment-date">Target: April 18, 2026</div>
+                <ul>
+                    <li>Create partners page with company cards</li>
+                    <li>Create team page with executive profiles</li>
+                    <li>Build admin panel for manual ordering/management</li>
+                    <li>Style cards to match MVCC brand colors</li>
+                </ul>
+            </div>
+
+            <div class="increment">
+                <div class="increment-phase">Increment 5: Polish & Testing (Week 6)</div>
+                <div class="increment-date">Target: April 25, 2026</div>
+                <ul>
+                    <li>Cross-browser and mobile responsiveness testing</li>
+                    <li>Security review (SQL injection, XSS, CSRF)</li>
+                    <li>Performance optimization</li>
+                    <li>Client feedback integration and final adjustments</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 8: Client Feedback -->
+        <div class="section">
+            <h2>💬 Client Feedback</h2>
+            <p><strong>Status:</strong> Awaiting initial client meeting (planned for end of March 2026)</p>
+            
+            <div style="background-color: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px;">
+                <strong>Placeholder:</strong> This section will be updated after meeting with McMaster Venture Capital Club leadership to gather:
+                <ul>
+                    <li>Feedback on initial design and wireframes</li>
+                    <li>Priority adjustments or feature requests</li>
+                    <li>Data requirements (logo sizes, photo dimensions, etc.)</li>
+                    <li>Timeline preferences and constraints</li>
+                    <li>Additional admin features or customizations</li>
+                    <li>Hosting and deployment preferences</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 McMaster Venture Capital Club. All rights reserved.</p>
+        <p><a href="/">Back to Home</a></p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
